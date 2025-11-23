@@ -8,11 +8,9 @@ const createNew = async (req, res, next) => {
   })
 
   try {
-    console.log(req.body)
     // Chỉ định abortEarly: false để Joi trả về tất cả các lỗi tìm thấy
     await correctConditons.validateAsync(req.body, { abortEarly: false })
-    // next()
-    res.status(StatusCodes.CREATED).json({ message: 'POST from Validation: API create new board' })
+    next()
   } catch (error) {
     console.log(error)
     res.status(StatusCodes.UNPROCESSABLE_ENTITY).json({
